@@ -54,7 +54,7 @@ router.post('/', upload.single('file'), async(req, res,next) => {
         //Step 3: task 4 - insert code here
         const lastItemQuery = await collection.find().sort({'id': -1}).limit(1);
         await lastItemQuery.forEach(item => {
-        secondChanceItem.id = (parseInt(item.id) + 1).toString();
+            secondChanceItem.id = (parseInt(item.id) + 1).toString();
         });
         //Step 3: task 5 - insert code here
         const date_added = Math.floor(new Date().getTime() / 1000);
@@ -63,7 +63,7 @@ router.post('/', upload.single('file'), async(req, res,next) => {
 
         secondChanceItem = await collection.insertOne(secondChanceItem);
 
-        res.status(201).json(secondChanceItem.ops[0]);
+        res.status(201).json(secondChanceItem);
     } catch (e) {
         next(e);
     }
